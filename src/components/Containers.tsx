@@ -9,10 +9,8 @@ export function ContainerLayout({ typeId, label }: ContainerLayoutProps) {
       return (
         <div className="w-full">
           <div className="text-xs font-semibold uppercase tracking-wider mb-2 opacity-80">
-            {label}
           </div>
           <div className="h-24 bg-blue-600/50 border border-blue-300/40 rounded-md flex items-center justify-center">
-            1 Big Container
           </div>
         </div>
       );
@@ -21,7 +19,6 @@ export function ContainerLayout({ typeId, label }: ContainerLayoutProps) {
       return (
         <div className="w-full">
           <div className="text-xs font-semibold uppercase tracking-wider mb-2 opacity-80">
-            {label}
           </div>
           <div className="grid grid-cols-3 gap-2"> 
             {[1, 2, 3].map((num) => ( 
@@ -29,7 +26,6 @@ export function ContainerLayout({ typeId, label }: ContainerLayoutProps) {
                 key={num}
                 className="h-16 bg-blue-600/50 border border-blue-300/40 rounded-md flex items-center justify-center text-sm"
               >
-                Box {num}
               </div>
             ))}
           </div>
@@ -40,7 +36,6 @@ export function ContainerLayout({ typeId, label }: ContainerLayoutProps) {
       return (
         <div className="w-full">
           <div className="text-xs font-semibold uppercase tracking-wider mb-2 opacity-80">
-            {label}
           </div>
           <div className="grid grid-cols-3 gap-2"> 
             {[1, 2, 3, 4, 5, 6].map((num) => ( 
@@ -48,7 +43,6 @@ export function ContainerLayout({ typeId, label }: ContainerLayoutProps) {
                 key={num}
                 className="h-12 bg-blue-600/50 border border-blue-300/40 rounded-md flex items-center justify-center text-xs"
               >
-                Box {num}
               </div>
             ))}
           </div>
