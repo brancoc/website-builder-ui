@@ -37,6 +37,8 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 # Other dependencies (other than react: typescript + react compiler with vite latest)
 
 npm install tailwindcss @tailwindcss/vite
+
 npm install @dnd-kit/react
+
 npm install @dnd-kit/helpers
 
