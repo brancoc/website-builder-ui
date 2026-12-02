@@ -52,7 +52,7 @@ export function SortableItem({
             ✕
         </button>
 
-        {/* Height controls */}
+        {/* Controls heights for Plus or Minus */}
         <div className="absolute top-2 right-10 flex gap-1 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
             <button
             type="button"
@@ -65,7 +65,7 @@ export function SortableItem({
             className="bg-gray-700 hover:bg-gray-800 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm"
             title="Decrease height"
             >
-            −
+                −
             </button>
 
             <button
