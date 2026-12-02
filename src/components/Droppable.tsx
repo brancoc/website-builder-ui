@@ -14,8 +14,8 @@ export function Droppable({ children, id }: DroppableProps) {
   return (
     <div
       ref={ref}
-      className={`flex-1 min-h-screen p-4 rounded-xl border-2
-                  border-dashed flex flex-col gap-3 border-gray-400`}
+      className={`flex-1 min-h-screen p-4 rounded-xl
+                  flex flex-col gap-3 border-gray-400`}
     >
       {children}
     </div>
