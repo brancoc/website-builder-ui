@@ -25,6 +25,21 @@ export function ContainerLayout({
         </div>
       );
 
+    case 'two-small':
+      return (
+        <div
+          className="grid grid-cols-2 gap-2 w-full"
+          style={{ height: `${availableHeight}px` }}
+        >
+          {[1, 2].map((num) => (
+            <div
+              key={num}
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            />
+          ))}
+        </div>
+      );
+
     case 'three-small':
       return (
         <div

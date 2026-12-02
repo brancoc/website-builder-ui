@@ -9,6 +9,7 @@ type DroppedItem = {
   instanceId: string;
   typeId: string;
   label: string;
+  height: number;
 };
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
 
   const availableItems = [
     { typeId: 'single-big', label: 'Single Layout' },
+    { typeId: 'two-small', label: '2-Col Layout' },
     { typeId: 'three-small', label: '3-Column Layout' },
     { typeId: 'six-small', label: '6-Grid Layout' },
   ];
@@ -89,6 +91,7 @@ export default function App() {
           instanceId: crypto.randomUUID(),
           typeId: matchedTemplate.typeId,
           label: matchedTemplate.label,
+          height: 200
         };
 
         setDroppedItems((prev) => [...prev, newItem]);
@@ -109,7 +112,7 @@ export default function App() {
         </div>
 
         {/* Droppable Container Area */}
-        <div className="p-4 overflow-y-auto flex-1 bg-gray-50/50">
+        <div className="p-2 overflow-y-auto flex-1 bg-gray-50/50">
           <Droppable id="droppable">
             {droppedItems.map((item, index) => (
               <SortableItem
@@ -118,8 +121,18 @@ export default function App() {
                 index={index}
                 typeId={item.typeId}
                 label={item.label}
+                height={item.height}
+                onHeightChange={(newHeight : any) => {
+                  setDroppedItems((prev) =>
+                    prev.map((i) =>
+                      i.instanceId === item.instanceId ? { ...i, height: newHeight } : i
+                    )
+                  );
+                }}
                 onDelete={(idToRemove) => {
-                  setDroppedItems((prev) => prev.filter((i) => i.instanceId !== idToRemove));
+                  setDroppedItems((prev) =>
+                    prev.filter((i) => i.instanceId !== idToRemove)
+                  );
                 }}
               />
             ))}
