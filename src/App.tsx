@@ -26,6 +26,7 @@ export default function App() {
   ];
 
   // Export dropped items as a downloadable JSON file
+  // Used AI to help me understand JSON export file in React
   const handleExport = () => {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(droppedItems, null, 2));
     const downloadAnchor = document.createElement('a');
@@ -40,6 +41,7 @@ export default function App() {
     <div id="app" className="flex h-screen w-screen overflow-hidden">
           
     <DragDropProvider
+      // Actions on drag
       onDragEnd={(event) => {
         if (event.canceled) return;
 
@@ -90,6 +92,7 @@ export default function App() {
 
         if (!isDroppedInZone) return;
 
+        // Create item that goes in Droppable Area, with unique ID
         const newItem: DroppedItem = {
           instanceId: crypto.randomUUID(),
           typeId: matchedTemplate.typeId,
@@ -101,7 +104,7 @@ export default function App() {
       }}
     >
 
-      {/* Droppable Area*/}
+      {/* Droppable Area */}
       <div className="w-2/3 flex flex-col h-full border-r">
         {/* Header Bar */}
         <div className="p-4 border-b bg-white flex justify-between items-center shadow-sm">
@@ -114,7 +117,7 @@ export default function App() {
           </button>
         </div>
 
-        {/* Droppable Container Area */}
+        {/* Droppable Container Area, where Dropped Items go  */}
         <div className="p-2 overflow-y-auto flex-1 bg-gray-50/50">
           <Droppable id="droppable">
             {droppedItems.map((item, index) => (
@@ -143,7 +146,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* Sidebar */}
+      {/* Sidebar with Options of Container Templates */}
       <div className="flex-1 p-4 flex flex-col gap-3 bg-gray-50 overflow-y-auto">
         <h2 className="font-semibold text-gray-700">Choose Container:</h2>
         {availableItems.map((item) => (
