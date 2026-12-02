@@ -1,4 +1,6 @@
+
 import { useSortable } from '@dnd-kit/react/sortable';
+import { useState } from 'react';
 import { ContainerLayout } from './Containers.tsx';
 
 type SortableItemProps = {
@@ -9,31 +11,83 @@ type SortableItemProps = {
   onDelete: (instanceId: string) => void;
 };
 
-export function SortableItem({ id, index, typeId, label, onDelete }: SortableItemProps) {
+export function SortableItem({
+  id,
+  index,
+  typeId,
+  label,
+  onDelete,
+}: SortableItemProps) {
   const { ref, isDragging } = useSortable({ id, index });
+
+  const [height, setHeight] = useState(200);
+
+  const increaseHeight = () => {
+    setHeight((prev) => prev + 50);
+  };
+
+  const decreaseHeight = () => {
+    setHeight((prev) => Math.max(100, prev - 50));
+  };
 
   return (
     <div
       ref={ref}
-      className={`bg-blue-500 text-white p-4 rounded-lg cursor-grab active:cursor-grabbing w-full select-none transition-opacity shadow-sm relative group
-        ${isDragging ? 'opacity-50 ring-2 ring-blue-300' : 'opacity-100'}`}
+      style={{ height: `${height}px` }}
+      className={`bg-blue-300 p-2 rounded-lg cursor-grab active:cursor-grabbing w-full select-none transition-opacity shadow-sm relative group
+        ${isDragging ? 'opacity-50 ring-2 ring-blue-200' : 'opacity-100'}`}
     >
-      {/* Delete button that appears on hover */}
+      {/* Delete button */}
       <button
         type="button"
-        onPointerDown={(e) => e.stopPropagation()} // Stop dnd-kit from tracking this pointer
+        onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            onDelete(id);
+          e.stopPropagation();
+          e.preventDefault();
+          onDelete(id);
         }}
         className="absolute top-2 right-2 bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 z-10"
         title="Remove item"
-        >
+      >
         ✕
-    </button>
+      </button>
 
-      <ContainerLayout typeId={typeId} label={label} />
+      {/* Height controls */}
+      <div className="absolute top-2 right-10 flex gap-1 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            decreaseHeight();
+          }}
+          className="bg-gray-700 hover:bg-gray-800 w-6 h-6 rounded-full flex items-center justify-center text-sm"
+          title="Decrease height"
+        >
+          −
+        </button>
+
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            increaseHeight();
+          }}
+          className="bg-gray-700 hover:bg-gray-800 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm"
+          title="Increase height"
+        >
+          +
+        </button>
+      </div>
+
+      <ContainerLayout
+        typeId={typeId}
+        label={label}
+        height={height}
+      />  
     </div>
   );
 }

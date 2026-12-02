@@ -1,5 +1,5 @@
 import { DragDropProvider } from '@dnd-kit/react';
-import { move } from '@dnd-kit/helpers';
+import { isSortable } from '@dnd-kit/react/sortable';
 import { Draggable } from './components/Draggable.tsx';
 import { Droppable } from './components/Droppable.tsx';
 import { SortableItem } from './components/Sortable.tsx';
@@ -33,107 +33,115 @@ export default function App() {
 
   return (
     <div id="app" className="flex h-screen w-screen overflow-hidden">
-      <DragDropProvider
-        onDragOver={(event) => {
-          const { source } = event.operation;
-          if (!source) return;
+          
+    <DragDropProvider
+      onDragEnd={(event) => {
+        if (event.canceled) return;
 
-          const sourceId = String(source.id);
-          const isAlreadyDropped = droppedItems.some(
-            (item) => item.instanceId === sourceId
-          );
+        const { source, target } = event.operation;
+        if (!source) return;
 
-          if (isAlreadyDropped) {
-            setDroppedItems((items : any) => move(items, event));
-          }
-        }}
-        onDragEnd={(event) => {
-          if (event.canceled) return;
+        const sourceId = String(source.id);
+        const targetId = target ? String(target.id) : null;
 
-          const { target, source } = event.operation;
-          if (!source) return;
-
-          const sourceId = String(source.id);
-          const targetId = target ? String(target.id) : null;
-
-          const isFromSidebar = availableItems.some(
-            (item) => item.typeId === sourceId
-          );
-          const isAlreadyDropped = droppedItems.some(
-            (item) => item.instanceId === sourceId
-          );
-
-          const isDroppedInZone =
-            targetId === 'droppable' ||
-            targetId === null ||
-            droppedItems.some((item) => item.instanceId === targetId);
-
-          if (isDroppedInZone) {
-            if (isFromSidebar) {
-              const matchedTemplate = availableItems.find(
-                (item) => item.typeId === sourceId
-              );
-              if (matchedTemplate) {
-                const newItem: DroppedItem = {
-                  instanceId: crypto.randomUUID(),
-                  typeId: matchedTemplate.typeId,
-                  label: matchedTemplate.label,
-                };
-                setDroppedItems((prev) => [...prev, newItem]);
-              }
-            }
-          } else if (isAlreadyDropped) {
+        // CASE 1: An existing item is being dragged
+        if (isSortable(source)) {
+          // Dropped outside the container: remove it
+          if (targetId === null) {
             setDroppedItems((prev) =>
               prev.filter((item) => item.instanceId !== sourceId)
             );
+            return;
           }
-        }}
-      >
-        {/* Droppable Area*/}
-        <div className="w-2/3 flex flex-col h-full border-r">
-          {/* Header Bar */}
-          <div className="p-4 border-b bg-white flex justify-between items-center shadow-sm">
-            <h1 className="font-bold text-lg text-gray-800">Template Builder</h1>
-            <button
-              onClick={handleExport}
-              className="bg-gray-500 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm"
-            >
-              Export Template
-            </button>
-          </div>
 
-          {/* Droppable Container Area */}
-          <div className="p-4 overflow-y-auto flex-1 bg-gray-50/50">
-            <Droppable id="droppable">
-              {droppedItems.map((item, index) => (
-                <SortableItem
-                  key={item.instanceId}
-                  id={item.instanceId}
-                  index={index}
-                  typeId={item.typeId}
-                  label={item.label}
-                  onDelete={(idToRemove) => {
-                    setDroppedItems((prev) => prev.filter((i) => i.instanceId !== idToRemove));
-                  }}
-                />
-              ))}
-            </Droppable>
-          </div>
+          // Dropped inside the container: reorder it
+          const { initialIndex, index } = source;
+
+          if (initialIndex !== index) {
+            setDroppedItems((prev) => {
+              const updated = [...prev];
+
+              const [movedItem] = updated.splice(initialIndex, 1);
+              updated.splice(index, 0, movedItem);
+
+              return updated;
+            });
+          }
+
+          return;
+        }
+
+        // CASE 2: A new template is being dragged from the sidebar
+        const matchedTemplate = availableItems.find(
+          (item) => item.typeId === sourceId
+        );
+
+        if (!matchedTemplate) return;
+
+        // Only allow dropping inside the container or on an existing item
+        const isDroppedInZone =
+          targetId === 'droppable' ||
+          droppedItems.some((item) => item.instanceId === targetId);
+
+        if (!isDroppedInZone) return;
+
+        const newItem: DroppedItem = {
+          instanceId: crypto.randomUUID(),
+          typeId: matchedTemplate.typeId,
+          label: matchedTemplate.label,
+        };
+
+        setDroppedItems((prev) => [...prev, newItem]);
+      }}
+    >
+
+      {/* Droppable Area*/}
+      <div className="w-2/3 flex flex-col h-full border-r">
+        {/* Header Bar */}
+        <div className="p-4 border-b bg-white flex justify-between items-center shadow-sm">
+          <h1 className="font-bold text-lg text-gray-800">Template Builder</h1>
+          <button
+            onClick={handleExport}
+            className="bg-gray-500 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm"
+          >
+            Export Template
+          </button>
         </div>
 
-        {/* Sidebar */}
-        <div className="flex-1 p-4 flex flex-col gap-3 bg-gray-50 overflow-y-auto">
-          <h2 className="font-semibold text-gray-700">Choose Container:</h2>
-          {availableItems.map((item) => (
-            <Draggable
-              key={item.typeId}
-              id={item.typeId}
-              typeId={item.typeId}
-              label={item.label}
-            />
-          ))}
+        {/* Droppable Container Area */}
+        <div className="p-4 overflow-y-auto flex-1 bg-gray-50/50">
+          <Droppable id="droppable">
+            {droppedItems.map((item, index) => (
+              <SortableItem
+                key={item.instanceId}
+                id={item.instanceId}
+                index={index}
+                typeId={item.typeId}
+                label={item.label}
+                onDelete={(idToRemove) => {
+                  setDroppedItems((prev) => prev.filter((i) => i.instanceId !== idToRemove));
+                }}
+              />
+            ))}
+          </Droppable>
         </div>
-      </DragDropProvider>
+      </div>
+
+      {/* Sidebar */}
+      <div className="flex-1 p-4 flex flex-col gap-3 bg-gray-50 overflow-y-auto">
+        <h2 className="font-semibold text-gray-700">Choose Container:</h2>
+        {availableItems.map((item) => (
+          <Draggable
+            key={item.typeId}
+            id={item.typeId}
+            typeId={item.typeId}
+            label={item.label}
+          />
+        ))}
+      </div>    
+
+    </DragDropProvider>
+
     </div>
   );
 }

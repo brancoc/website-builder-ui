@@ -15,7 +15,7 @@ export function Draggable({ id, typeId, label }: DraggableProps) {
   return (
     <div
       ref={ref}
-      className="bg-blue-500 text-white p-3 rounded-lg cursor-grab active:cursor-grabbing w-full select-none shadow-sm"
+      className="bg-blue-300 p-3 rounded-lg cursor-grab active:cursor-grabbing w-full select-none shadow-sm"
     >
       <ContainerLayout typeId={typeId} label={label} />
     </div>
