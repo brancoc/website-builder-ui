@@ -14,12 +14,12 @@ export function ContainerLayout({typeId, label, height = 200} : ContainerLayoutP
         case 'single-big':
         return (
             <div className="w-full">
-            <div
-                style={{ height: `${availableHeight}px` }}
-                className="w-full bg-blue-100/50 border border-blue-200/40 rounded-md"
-            >
+                <div
+                    style={{ height: `${availableHeight}px` }}
+                    className="w-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+                >
 
-            </div>
+                </div>
             </div>
         );
 
