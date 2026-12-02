@@ -40,6 +40,36 @@ export function ContainerLayout({
         </div>
       );
 
+    case 'two-small-left':
+      return (
+        <div
+          className="grid grid-cols-[2fr_1fr] gap-2 w-full"
+          style={{ height: `${availableHeight}px` }}
+        >
+          {[1, 2].map((num) => (
+            <div
+              key={num}
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            />
+          ))}
+        </div>
+      );
+
+    case 'two-small-right':
+      return (
+        <div
+          className="grid grid-cols-[1fr_2fr] gap-2 w-full"
+          style={{ height: `${availableHeight}px` }}
+        >
+          {[1, 2].map((num) => (
+            <div
+              key={num}
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            />
+          ))}
+        </div>
+      );
+
     case 'three-small':
       return (
         <div
@@ -62,6 +92,21 @@ export function ContainerLayout({
           style={{ height: `${availableHeight}px` }}
         >
           {[1, 2, 3, 4, 5, 6].map((num) => (
+            <div
+              key={num}
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            />
+          ))}
+        </div>
+      );
+
+    case 'nine-small':
+      return (
+        <div
+          className="grid grid-cols-3 grid-rows-3 gap-2 w-full"
+          style={{ height: `${availableHeight}px` }}
+        >
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
             <div
               key={num}
               className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"

@@ -18,8 +18,11 @@ export default function App() {
   const availableItems = [
     { typeId: 'single-big', label: 'Single Layout' },
     { typeId: 'two-small', label: '2-Col Layout' },
+    { typeId: 'two-small-left', label: '2-Col Layout Tilted Left' },
+    { typeId: 'two-small-right', label: '2-Col Layout Tilted Right' },
     { typeId: 'three-small', label: '3-Column Layout' },
     { typeId: 'six-small', label: '6-Grid Layout' },
+    { typeId: 'nine-small', label: '9-Grid Layout' },
   ];
 
   // Export dropped items as a downloadable JSON file
