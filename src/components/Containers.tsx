@@ -11,7 +11,7 @@ export function ContainerLayout({
   height = 200,
 }: ContainerLayoutProps) {
 
-  // Account for the outer container's p-2 padding
+  // Take into consider outer container's p-2 padding with -16 removal
   const availableHeight = height - 16;
 
   switch (typeId) {
@@ -21,7 +21,9 @@ export function ContainerLayout({
           <div
             style={{ height: `${availableHeight}px` }}
             className="w-full bg-blue-100/50 border border-blue-200/40 rounded-md"
-          />
+          >
+
+          </div>
         </div>
       );
 
@@ -31,12 +33,18 @@ export function ContainerLayout({
           className="grid grid-cols-2 gap-2 w-full"
           style={{ height: `${availableHeight}px` }}
         >
-          {[1, 2].map((num) => (
             <div
-              key={num}
+              key="1"
               className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
-            />
-          ))}
+            >
+
+            </div>
+            <div
+              key="2"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
         </div>
       );
 
@@ -46,12 +54,18 @@ export function ContainerLayout({
           className="grid grid-cols-[2fr_1fr] gap-2 w-full"
           style={{ height: `${availableHeight}px` }}
         >
-          {[1, 2].map((num) => (
             <div
-              key={num}
+              key="1"
               className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
-            />
-          ))}
+            >
+
+            </div>
+            <div
+              key="2"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
         </div>
       );
 
@@ -61,12 +75,18 @@ export function ContainerLayout({
           className="grid grid-cols-[1fr_2fr] gap-2 w-full"
           style={{ height: `${availableHeight}px` }}
         >
-          {[1, 2].map((num) => (
             <div
-              key={num}
+              key="1"
               className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
-            />
-          ))}
+            >
+
+            </div>
+            <div
+              key="2"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
         </div>
       );
 
@@ -76,12 +96,24 @@ export function ContainerLayout({
           className="grid grid-cols-3 gap-2 w-full"
           style={{ height: `${availableHeight}px` }}
         >
-          {[1, 2, 3].map((num) => (
-            <div
-              key={num}
+          <div
+              key="1"
               className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
-            />
-          ))}
+            >
+
+            </div>
+            <div
+              key="2"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="3"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
         </div>
       );
 
@@ -91,12 +123,42 @@ export function ContainerLayout({
           className="grid grid-cols-3 grid-rows-2 gap-2 w-full"
           style={{ height: `${availableHeight}px` }}
         >
-          {[1, 2, 3, 4, 5, 6].map((num) => (
-            <div
-              key={num}
+          <div
+              key="1"
               className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
-            />
-          ))}
+            >
+
+            </div>
+            <div
+              key="2"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="3"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="4"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="5"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="6"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
         </div>
       );
 
@@ -106,12 +168,60 @@ export function ContainerLayout({
           className="grid grid-cols-3 grid-rows-3 gap-2 w-full"
           style={{ height: `${availableHeight}px` }}
         >
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
-            <div
-              key={num}
+          <div
+              key="1"
               className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
-            />
-          ))}
+            >
+
+            </div>
+            <div
+              key="2"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="3"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="4"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="5"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="6"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="7"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="8"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
+            <div
+              key="9"
+              className="h-full bg-blue-100/50 border border-blue-200/40 rounded-md"
+            >
+
+            </div>
         </div>
       );
 
